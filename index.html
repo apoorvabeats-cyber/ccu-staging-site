@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://thxwbxibircmllyowvzl.supabase.co https://*.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CCU STAGING test page (not public)</title>
+<link rel="stylesheet" href="./staging-test.css">
+</head>
+<body>
+<div id="banner" class="banner" role="alert">STAGING / TEST MODE: sandbox only, no real money, not the live site</div>
+<main>
+<h1>CCU staging test page</h1>
+<p class="muted">Backend: <code id="backend">checking…</code> · Page origin: <code id="origin"></code></p>
+<p id="guard" class="err" hidden></p>
+
+<section id="s-auth">
+  <h2>1. Sign in (staging account)</h2>
+  <form id="f-login" autocomplete="on">
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" id="b-login">Sign in</button>
+  </form>
+  <div id="who" hidden>
+    <p>Signed in as <b id="who-email"></b> · email verified: <b id="who-verified"></b></p>
+    <button type="button" id="b-logout">Sign out</button>
+  </div>
+  <p id="m-auth" class="msg"></p>
+</section>
+
+<section id="s-pay" hidden>
+  <h2>2. Sandbox checkout (Rs 580 monthly plan)</h2>
+  <label class="chk"><input type="checkbox" id="c-terms"> I accept the subscription terms (version <span id="v-terms"></span>)</label>
+  <label class="chk"><input type="checkbox" id="c-renew"> <span id="t-consent"></span></label>
+  <div class="row">
+    <button type="button" id="b-once">Pay one month (one-time order)</button>
+    <button type="button" id="b-sub">Subscribe (auto-renew)</button>
+  </div>
+  <p class="muted">Checkout opens only when the server returns a <code>rzp_test_</code> key. Use Razorpay's published test payment methods only.</p>
+  <p id="m-pay" class="msg"></p>
+</section>
+
+<section id="s-status" hidden>
+  <h2>3. Verification, webhook and entitlement status</h2>
+  <div class="row"><button type="button" id="b-refresh">Refresh status</button><button type="button" id="b-cancel">Cancel auto-renew</button></div>
+  <h3>Entitlement (get-entitlement)</h3><pre id="o-ent">-</pre>
+  <h3>Payment summary (get-payment-status)</h3><pre id="o-pay">-</pre>
+  <h3>Last order</h3><pre id="o-order">-</pre>
+  <h3>Verify result (verify-payment)</h3><pre id="o-verify">-</pre>
+  <p class="muted">The webhook is called by Razorpay, not by this page. This page shows its effect (order status changing). The delivery log is in the Razorpay test dashboard.</p>
+  <p id="m-status" class="msg"></p>
+</section>
+
+<section id="s-admin" hidden>
+  <h2>4. Admin (read-only, server checks the staging admin list)</h2>
+  <div class="row"><button type="button" id="b-adm-tx">My recent transactions</button><button type="button" id="b-adm-all">All recent transactions</button></div>
+  <pre id="o-admin">-</pre>
+</section>
+</main>
+<script src="./critical-care-universe/auth/config.js"></script>
+<script src="./critical-care-universe/auth/vendor/supabase.js"></script>
+<script src="./staging-test.js"></script>
+</body>
+</html>

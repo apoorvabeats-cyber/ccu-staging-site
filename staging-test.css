@@ -1,0 +1,10 @@
+body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:0 0 3rem;background:#fff;color:#111}
+.banner{position:sticky;top:0;z-index:5;background:#b45309;color:#fff;padding:.6rem 1rem;font-weight:700;text-align:center}
+main{max-width:40rem;margin:0 auto;padding:0 1rem}
+section{border:1px solid #ddd;border-radius:8px;padding:.5rem 1rem 1rem;margin:1rem 0}
+label{display:block;margin:.5rem 0}input[type=email],input[type=password]{display:block;width:100%;box-sizing:border-box;padding:.5rem;font-size:16px}
+.chk{display:flex;gap:.5rem;align-items:flex-start}
+button{padding:.6rem 1rem;font-size:16px;margin:.3rem .3rem .3rem 0}
+.row{display:flex;flex-wrap:wrap}
+pre{background:#f4f4f4;padding:.6rem;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-word}
+code{background:#eee;padding:0 .3em}.muted{color:#555;font-size:14px}.err{color:#b91c1c;font-weight:600}.ok{color:#15803d}.msg{min-height:1.4em}
